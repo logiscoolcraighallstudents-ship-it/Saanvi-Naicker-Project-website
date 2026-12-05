@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logiscool Archer — Diamond &amp; Stone Arcade Showcase</title>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            logiBlue: '#00AEEF',
+            logiDeep: '#0B132B',
+            logiSlate: '#1C2541',
+            logiAmber: '#FFB703',
+            logiEmerald: '#10B981',
+            logiRose: '#F43F5E',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(0, 174, 239, 0.45)' },
+              '50%': { boxShadow: '0 0 24px 6px rgba(0, 174, 239, 0.25)' },
+            },
+          },
+          animation: {
+            floatSlow: 'floatSlow 3.5s ease-in-out infinite',
+            pulseGlow: 'pulseGlow 2.4s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom styling for responsive canvas and subtle game feel */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    #simCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-sky-400 selection:text-slate-950">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-400">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 via-cyan-500 to-indigo-600 shadow-lg shadow-sky-500/20">
+          <!-- Inline SVG Archer / Diamond Crest -->
+          <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L20 9L12 22L4 9L12 2Z" />
+            <path d="M9 9L12 12L15 9" />
+          </svg>
+        </div>
+        <div>
+          <span class="block text-base font-extrabold tracking-tight text-white sm:text-lg">Logiscool Archer</span>
+          <span class="block text-xs font-medium text-sky-400">My Logiscool &amp; Scoolcode Project</span>
+        </div>
+      </a>
+
+      <!-- Section Links -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+        <a href="#mechanics" class="rounded-lg px-2 py-1 transition hover:bg-slate-800/70 hover:text-white">How It Works</a>
+        <a href="#shop-rules" class="rounded-lg px-2 py-1 transition hover:bg-slate-800/70 hover:text-white">Shop &amp; Lives</a>
+        <a href="#playground" class="rounded-lg px-2 py-1 transition hover:bg-slate-800/70 hover:text-white">Playable Demo</a>
+      </nav>
+
+      <!-- Header Launch CTA -->
+      <a
+        href="https://scoolcode.com/ide/6a23c5f30d30332dbd486ef8?origin=https%3A%2F%2Fmy.logiscool.com%2Fapp%2Fproject%2F6a23c5f30d30332dbd486ef8"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-500 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-sky-500/25 transition hover:from-sky-300 hover:to-cyan-400 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-sky-300"
+      >
+        <span>Launch in Scoolcode</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17L17 7" />
+          <path d="M7 7h10v10" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-slate-800/70 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 py-12 sm:py-20">
+      <!-- Decorative Background Glows -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-sky-500/15 blur-3xl sm:h-96 sm:w-96" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute right-0 top-1/3 h-64 w-64 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <!-- Hero Copy -->
+          <div class="space-y-6 lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1.5 text-xs font-semibold text-sky-300 sm:text-sm">
+              <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+              <span>Logiscool Game Showcase • Shoot Diamonds, Dodge Stones</span>
+            </div>
+
+            <h1 class="text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Aim True, Harvest
+              <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">
+                Diamonds
+              </span>
+              &amp; Survive the Stones!
+            </h1>
+
+            <p class="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Step into the boots of a nimble archer in my Logiscool adventure. Shoot down sparkling diamonds to grow your points, visit the shop to restock arrows or buy extra lives, and dodge falling stones—because once your lives hit <strong class="font-bold text-rose-400">0</strong>, the run ends! As long as your lives stay above zero, the action keeps rolling.
+            </p>
+
+            <!-- Primary Action Buttons -->
+            <div class="flex flex-col gap-3.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
+              <a
+                href="https://scoolcode.com/ide/6a23c5f30d30332dbd486ef8?origin=https%3A%2F%2Fmy.logiscool.com%2Fapp%2Fproject%2F6a23c5f30d30332dbd486ef8"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="animate-pulseGlow inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 px-6 py-4 text-base font-extrabold text-slate-950 shadow-xl shadow-sky-500/25 transition hover:brightness-105 active:scale-[0.98] sm:w-auto"
+              >
+                <!-- Bow / Play Icon -->
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                <span>Play Full Game in Scoolcode</span>
+              </a>
+
+              <a
+                href="#playground"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-900/90 px-6 py-4 text-base font-bold text-white transition hover:border-sky-400/60 hover:bg-slate-800 active:scale-[0.98] sm:w-auto"
+              >
+                <span>Try Mini-Simulator Below</span>
+              </a>
+            </div>
+
+            <!-- Quick Rule Highlights -->
+            <div class="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">
+              <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">Score &amp; Arrows</div>
+                <div class="mt-1 text-sm font-bold text-white">Shoot Diamonds → +Points</div>
+              </div>
+              <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-amber-400">Shop Upgrades</div>
+                <div class="mt-1 text-sm font-bold text-white">Buy Arrows or Extra Lives</div>
+              </div>
+              <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-rose-400">Survival Rule</div>
+                <div class="mt-1 text-sm font-bold text-white">Stone Hit → -1 Life (0 = Over)</div>
+              </div>
+              <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5 sm:col-span-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Speed Progression</span>
+                  <span class="text-sm font-bold text-white">Speed Tier Increases Every 100 Points (100, 200, 300+ pts)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual Card -->
+          <div class="lg:col-span-5">
+            <div class="animate-floatSlow rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/80 p-6 shadow-2xl">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <span class="rounded-lg bg-sky-500/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
+                  Core Loop Snapshot
+                </span>
+                <span class="text-xs font-semibold text-emerald-400">Lives &gt; 0: Active</span>
+              </div>
+
+              <!-- Visual Diagram of Archer, Diamond, Stone, Shop -->
+              <div class="my-6 grid grid-cols-2 gap-4">
+                <div class="flex flex-col items-center rounded-2xl border border-sky-500/25 bg-slate-950/80 p-4 text-center">
+                  <div class="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-400">
+                    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2L21 9.5L12 22L3 9.5L12 2Z" />
+                    </svg>
+                  </div>
+                  <div class="text-sm font-bold text-white">Diamonds</div>
+                  <p class="mt-1 text-xs text-slate-400">Shoot to earn points &amp; fund shop items</p>
+                </div>
+
+                <div class="flex flex-col items-center rounded-2xl border border-slate-700/70 bg-slate-950/80 p-4 text-center">
+                  <div class="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-stone-500/20 text-stone-300">
+                    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8.5 3L17.5 5.5L21 13.5L16.5 20.5L7.5 21L3 14L5.5 6.5L8.5 3Z" />
+                    </svg>
+                  </div>
+                  <div class="text-sm font-bold text-white">Stones</div>
+                  <p class="mt-1 text-xs text-slate-400">Dodge to stay safe; hits cost a life</p>
+                </div>
+
+                <div class="flex flex-col items-center rounded-2xl border border-amber-500/25 bg-slate-950/80 p-4 text-center">
+                  <div class="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-300">
+                    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                      <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                  </div>
+                  <div class="text-sm font-bold text-white">The Shop</div>
+                  <p class="mt-1 text-xs text-slate-400">Spend points on arrows &amp; extra lives</p>
+                </div>
+
+                <div class="flex flex-col items-center rounded-2xl border border-rose-500/25 bg-slate-950/80 p-4 text-center">
+                  <div class="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-400">
+                    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                  </div>
+                  <div class="text-sm font-bold text-white">Lives Counter</div>
+                  <p class="mt-1 text-xs text-slate-400">Play continues while lives &gt; 0</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-slate-950/90 p-4 text-xs leading-relaxed text-slate-300 border border-slate-800/80">
+                <strong class="text-white">Endless Loop Rule:</strong> Whenever the archer still has lives remaining (<span class="font-mono text-emerald-400">lives &gt; 0</span>), you can keep shooting diamonds, shopping for arrows or lives, and dodging stones until <span class="font-mono text-rose-400">lives === 0</span> triggers Game Over.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Mechanics Breakdown -->
+    <section id="mechanics" class="border-b border-slate-800/70 bg-slate-950 py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Game Mechanics</span>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            How the Archer Adventure Works
+          </h2>
+          <p class="mt-3 text-base text-slate-300">
+            Every choice balances offense, resource management, and survival. Here is how each mechanic connects in the game:
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <!-- Card 1: Shooting Diamonds -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-sky-500/40 hover:bg-slate-900">
+            <div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-400">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 3h12l4 6-10 13L2 9Z" />
+                  <path d="M11 3 8 9l4 13 4-13-3-6" />
+                  <path d="M2 9h20" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-xl font-bold text-white">1. Shoot Diamonds for Points</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                Take aim with your bow and hit incoming diamonds. Each diamond shot down increases your points total so you have currency ready for the shop.
+              </p>
+            </div>
+            <div class="mt-6 rounded-xl bg-slate-950/80 px-3.5 py-2 text-xs font-semibold text-sky-300">
+              Diamond Hit → +Points Earned
+            </div>
+          </article>
+
+          <!-- Card 2: Dodging Stones -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-stone-400/40 hover:bg-slate-900">
+            <div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-stone-500/20 text-stone-300">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-xl font-bold text-white">2. Stay Safe From Stones</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                Watch out for falling or flying stones! If the archer avoids getting hit by a stone, you stay completely safe. If a stone hits the archer, your lives decrease.
+              </p>
+            </div>
+            <div class="mt-6 rounded-xl bg-slate-950/80 px-3.5 py-2 text-xs font-semibold text-stone-300">
+              No Hit → Safe • Stone Hit → -1 Life
+            </div>
+          </article>
+
+          <!-- Card 3: Buying Arrows & Lives -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/40 hover:bg-slate-900">
+            <div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-300">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9" cy="21" r="1" />
+                  <circle cx="20" cy="21" r="1" />
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-xl font-bold text-white">3. Shop Arrows &amp; Extra Lives</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                Use your earned points in the shop to buy more arrows so you never run out of shots, or buy more lives whenever your lives are greater than zero to recover from stone hits.
+              </p>
+            </div>
+            <div class="mt-6 rounded-xl bg-slate-950/80 px-3.5 py-2 text-xs font-semibold text-amber-300">
+              Available While Lives &gt; 0
+            </div>
+          </article>
+
+          <!-- Card 4: Continuous Loop & Game Over -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-rose-500/40 hover:bg-slate-900">
+            <div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-400">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+                  <line x1="12" y1="2" x2="12" y2="12" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-xl font-bold text-white">4. Carry On Until Lives = 0</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                The game keeps going in a continuous loop—shooting diamonds, buying arrows or lives, and dodging stones—until lives reach <strong class="text-white">0</strong>, which triggers Game Over.
+              </p>
+            </div>
+            <div class="mt-6 rounded-xl bg-slate-950/80 px-3.5 py-2 text-xs font-semibold text-rose-300">
+              Lives = 0 → Game Over
+            </div>
+          </article>
+
+          <!-- Card 5: Speed Scaling Every 100 Points -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-cyan-400/40 hover:bg-slate-900 md:col-span-2 lg:col-span-4">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div class="flex items-start gap-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-300">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-white">5. Speed Increases Every 100 Points</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+                    Every time your score crosses another <strong class="text-cyan-300">100 points</strong> (100, 200, 300, and beyond), the game advances to a higher speed tier—accelerating falling diamonds and stones, arrow speed, and spawn pacing while keeping controls responsive.
+                  </p>
+                </div>
+              </div>
+              <div class="shrink-0 rounded-xl bg-slate-950/80 px-4 py-2.5 text-xs font-bold text-cyan-300 border border-cyan-500/20">
+                +100 Pts → Higher Speed Tier
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop & Scoring Rules Preview -->
+    <section id="shop-rules" class="border-b border-slate-800/70 bg-gradient-to-b from-slate-950 to-slate-900/60 py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <!-- Left Column: Scoring & Survival Rules -->
+          <div class="space-y-6 lg:col-span-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Rules &amp; Strategy</span>
+              <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                Scoring, Lives &amp; Shop Guide
+              </h2>
+              <p class="mt-3 text-base text-slate-300">
+                Smart archers save points for emergencies and keep their quiver stocked before intense stone waves.
+              </p>
+            </div>
+
+            <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80">
+              <div class="border-b border-slate-800 px-5 py-4">
+                <h3 class="text-base font-bold text-white">Core Game Rules</h3>
+              </div>
+              <dl class="divide-y divide-slate-800 text-sm">
+                <div class="flex flex-col justify-between gap-1 px-5 py-4 sm:flex-row sm:items-center">
+                  <dt class="font-semibold text-sky-300">Shoot Down Diamonds</dt>
+                  <dd class="text-slate-200">Increases points; funds arrows &amp; lives in the shop</dd>
+                </div>
+                <div class="flex flex-col justify-between gap-1 px-5 py-4 sm:flex-row sm:items-center">
+                  <dt class="font-semibold text-emerald-300">Dodge Stones Safely</dt>
+                  <dd class="text-slate-200">Archer stays safe with no change to lives</dd>
+                </div>
+                <div class="flex flex-col justify-between gap-1 px-5 py-4 sm:flex-row sm:items-center">
+                  <dt class="font-semibold text-rose-300">Hit by a Stone</dt>
+                  <dd class="text-slate-200">Archer's lives decrease by 1</dd>
+                </div>
+                <div class="flex flex-col justify-between gap-1 px-5 py-4 sm:flex-row sm:items-center">
+                  <dt class="font-semibold text-amber-300">Buying Extra Lives</dt>
+                  <dd class="text-slate-200">Allowed anytime while lives &gt; 0 and points cover cost</dd>
+                </div>
+                <div class="flex flex-col justify-between gap-1 px-5 py-4 sm:flex-row sm:items-center">
+                  <dt class="font-semibold text-cyan-300">Every 100 Points Milestone</dt>
+                  <dd class="text-slate-200">Increases speed tier &amp; multiplier smoothly</dd>
+                </div>
+                <div class="flex flex-col justify-between gap-1 px-5 py-4 sm:flex-row sm:items-center">
+                  <dt class="font-semibold text-white">Game Over Condition</dt>
+                  <dd class="font-bold text-rose-400">Occurs immediately when lives = 0</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Shop Preview -->
+          <div class="rounded-3xl border border-amber-400/25 bg-slate-900/90 p-6 shadow-xl lg:col-span-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Shop Preview</span>
+                <h3 class="text-xl font-extrabold text-white">Archer Supply Shop</h3>
+              </div>
+              <div class="rounded-xl border border-sky-400/30 bg-sky-500/10 px-3.5 py-2 text-right">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-sky-300">Preview Points</div>
+                <div id="previewPointsDisplay" class="text-lg font-black text-white">120 pts</div>
+              </div>
+            </div>
+
+            <p class="mt-3 text-sm text-slate-300">
+              Test how shop purchases work using the preview wallet below (or play live in the simulator right after!). Remember: extra lives can only be bought while <span class="font-semibold text-emerald-400">lives &gt; 0</span>.
+            </p>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-950/90 px-4 py-3 text-xs font-semibold border border-slate-800">
+              <span class="text-slate-300">Preview Arrows: <strong id="previewArrowsDisplay" class="text-sky-400">10</strong></span>
+              <span class="text-slate-300">Preview Lives: <strong id="previewLivesDisplay" class="text-rose-400">3</strong></span>
+              <button
+                type="button"
+                id="previewEarnBtn"
+                class="rounded-lg bg-sky-500/20 px-3 py-1.5 font-bold text-sky-300 transition hover:bg-sky-500/30 active:scale-95"
+              >
+                +30 Pts (Shoot Diamond)
+              </button>
+            </div>
+
+            <div class="mt-4 space-y-3">
+              <!-- Buy Arrows Item -->
+              <div class="flex flex-col justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:flex-row sm:items-center">
+                <div>
+                  <div class="font-bold text-white">+5 Quiver Arrows</div>
+                  <div class="text-xs text-slate-400">Refill arrows to keep shooting diamonds</div>
+                </div>
+                <button
+                  type="button"
+                  id="previewBuyArrowsBtn"
+                  class="inline-flex items-center justify-center rounded-xl bg-amber-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-amber-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Buy (40 pts)
+                </button>
+              </div>
+
+              <!-- Buy Life Item -->
+              <div class="flex flex-col justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:flex-row sm:items-center">
+                <div>
+                  <div class="font-bold text-white">+1 Archer Life</div>
+                  <div class="text-xs text-slate-400">Recover from stone hits while lives &gt; 0</div>
+                </div>
+                <button
+                  type="button"
+                  id="previewBuyLifeBtn"
+                  class="inline-flex items-center justify-center rounded-xl bg-emerald-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Buy (75 pts)
+                </button>
+              </div>
+            </div>
+
+            <!-- Feedback Banner for Shop Preview -->
+            <div id="shopPreviewMessage" role="status" aria-live="polite" class="mt-4 rounded-xl border border-slate-800 bg-slate-950 px-4 py-2.5 text-xs font-medium text-slate-300">
+              Tip: Earn points or click Buy to test the shop rules!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Mini-Simulator / Playground -->
+    <section id="playground" class="bg-slate-950 py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Interactive Playground</span>
+            <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Archer Mini-Simulator
+            </h2>
+            <p class="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
+              Move the archer left/right (or tap/drag on mobile or use <kbd class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-white">←</kbd> <kbd class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-white">→</kbd> / <kbd class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-white">Space</kbd>), shoot diamonds for points, dodge stones, and buy arrows or lives in the shop!
+            </p>
+          </div>
+
+          <a
+            href="https://scoolcode.com/ide/6a23c5f30d30332dbd486ef8?origin=https%3A%2F%2Fmy.logiscool.com%2Fapp%2Fproject%2F6a23c5f30d30332dbd486ef8"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/10 px-4 py-2.5 text-sm font-bold text-sky-300 transition hover:bg-sky-500/20"
+          >
+            <span>Open Original in Scoolcode</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- HUD Bar -->
+        <div class="mt-6 grid grid-cols-2 gap-3 rounded-2xl border border-slate-800 bg-slate-900/90 p-4 sm:grid-cols-5">
+          <div class="rounded-xl bg-slate-950/90 p-3 border border-slate-800/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Points</div>
+            <div id="hudPoints" class="mt-0.5 text-2xl font-black text-white">60</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/90 p-3 border border-slate-800/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Arrows</div>
+            <div id="hudArrows" class="mt-0.5 text-2xl font-black text-white">12</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/90 p-3 border border-slate-800/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Lives</div>
+            <div id="hudLives" class="mt-0.5 text-2xl font-black text-white">3</div>
+          </div>
+          <div id="hudSpeedCard" class="rounded-xl bg-slate-950/90 p-3 border border-cyan-500/30 transition duration-300">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Speed Tier</div>
+            <div id="hudSpeed" class="mt-0.5 text-lg font-black text-white sm:text-xl">Tier 1 • 1.0x</div>
+          </div>
+          <div class="col-span-2 rounded-xl bg-slate-950/90 p-3 border border-slate-800/80 sm:col-span-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Status</div>
+            <div id="hudStatus" class="mt-0.5 text-lg font-extrabold text-emerald-400">Playing</div>
+          </div>
+        </div>
+
+        <!-- Responsive Game Canvas Container -->
+        <div class="relative mt-4 h-[380px] w-full overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl sm:h-[440px]">
+          <canvas id="simCanvas" aria-label="Logiscool Archer playable mini-simulator"></canvas>
+
+          <!-- 100-Point Speed Milestone Flash Badge -->
+          <div
+            id="speedMilestoneBadge"
+            aria-live="polite"
+            class="pointer-events-none absolute top-4 left-1/2 z-10 -translate-x-1/2 -translate-y-3 opacity-0 transition-all duration-300"
+          >
+            <div class="flex items-center gap-2 rounded-full border border-cyan-300/70 bg-slate-950/95 px-4 py-2 text-xs font-black tracking-wide text-cyan-300 shadow-xl shadow-cyan-500/25 sm:text-sm">
+              <svg class="h-4 w-4 text-amber-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+              <span id="speedMilestoneText">100 PTS MILESTONE! Speed Tier 2 (1.15x)</span>
+            </div>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div id="gameOverOverlay" class="hidden absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-950/85 p-6 text-center backdrop-blur-sm">
+            <div class="max-w-md rounded-3xl border border-rose-500/40 bg-slate-900 p-6 shadow-2xl">
+              <span class="inline-block rounded-full bg-rose-500/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-rose-400">
+                Lives = 0
+              </span>
+              <h3 class="mt-3 text-3xl font-black text-white">Game Over!</h3>
+              <p class="mt-2 text-sm text-slate-300">
+                Your archer ran out of lives after stone hits. Start a fresh run to harvest more diamonds and test the shop again!
+              </p>
+              <div class="mt-4 rounded-2xl bg-slate-950 p-3 text-sm font-bold text-sky-300">
+                Final Score: <span id="finalPointsText" class="text-white">0</span> pts
+              </div>
+              <button
+                type="button"
+                id="restartGameBtn"
+                class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg transition hover:brightness-105 active:scale-95"
+              >
+                Play Again
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Touch & Action Controls Below Canvas -->
+        <div class="mt-4 flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 lg:flex-row lg:items-center lg:justify-between">
+          <!-- Movement & Shoot Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
+            <button
+              type="button"
+              id="moveLeftBtn"
+              aria-label="Move Archer Left"
+              class="inline-flex h-12 w-14 items-center justify-center rounded-2xl border border-slate-700 bg-slate-800 text-lg font-black text-white shadow transition hover:bg-slate-700 active:scale-95"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              id="shootArrowBtn"
+              class="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 px-5 text-sm font-extrabold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:brightness-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <span>Shoot Arrow</span>
+            </button>
+            <button
+              type="button"
+              id="moveRightBtn"
+              aria-label="Move Archer Right"
+              class="inline-flex h-12 w-14 items-center justify-center rounded-2xl border border-slate-700 bg-slate-800 text-lg font-black text-white shadow transition hover:bg-slate-700 active:scale-95"
+            >
+              →
+            </button>
+          </div>
+
+          <!-- In-Game Shop Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5 sm:justify-end">
+            <button
+              type="button"
+              id="simBuyArrowsBtn"
+              class="inline-flex items-center justify-center rounded-xl border border-amber-400/40 bg-amber-400/15 px-4 py-2.5 text-xs font-extrabold text-amber-300 transition hover:bg-amber-400/25 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
+            >
+              Shop: +5 Arrows (30 pts)
+            </button>
+            <button
+              type="button"
+              id="simBuyLifeBtn"
+              class="inline-flex items-center justify-center rounded-xl border border-emerald-400/40 bg-emerald-400/15 px-4 py-2.5 text-xs font-extrabold text-emerald-300 transition hover:bg-emerald-400/25 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
+            >
+              Shop: +1 Life (60 pts)
+            </button>
+            <button
+              type="button"
+              id="simResetBtn"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-200 transition hover:bg-slate-700 active:scale-95 sm:text-sm"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Simulator Event Log / Message Box -->
+        <div id="simMessageBox" role="status" aria-live="polite" class="mt-3 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-3 text-xs font-medium text-slate-300 sm:text-sm">
+          Shoot diamonds (+20 pts each) and dodge stones! Buy arrows or extra lives in the shop whenever you have enough points and lives &gt; 0.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with Prominent Launch CTA -->
+  <footer class="border-t border-slate-800 bg-slate-950 py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
+      <div>
+        <div class="text-base font-extrabold text-white">Logiscool Archer</div>
+        <p class="mt-1 text-xs text-slate-400 sm:text-sm">
+          Created for Logiscool • Built around diamond shooting, stone dodging, shop upgrades, and survival until lives = 0.
+        </p>
+      </div>
+
+      <a
+        href="https://scoolcode.com/ide/6a23c5f30d30332dbd486ef8?origin=https%3A%2F%2Fmy.logiscool.com%2Fapp%2Fproject%2F6a23c5f30d30332dbd486ef8"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:brightness-105 active:scale-95 sm:w-auto"
+      >
+        <span>Launch My Scoolcode Game</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17L17 7" />
+          <path d="M7 7h10v10" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Interactive Shop Preview Logic
+     * Demonstrates earning points, buying arrows, and buying extra lives while lives > 0.
+     */
+    (function initShopPreview() {
+      try {
+        let previewPoints = 120;
+        let previewArrows = 10;
+        let previewLives = 3;
+
+        const ARROW_PACK_COST = 40;
+        const ARROW_PACK_AMOUNT = 5;
+        const LIFE_COST = 75;
+        const DIAMOND_REWARD = 30;
+
+        const pointsEl = document.getElementById('previewPointsDisplay');
+        const arrowsEl = document.getElementById('previewArrowsDisplay');
+        const livesEl = document.getElementById('previewLivesDisplay');
+        const earnBtn = document.getElementById('previewEarnBtn');
+        const buyArrowsBtn = document.getElementById('previewBuyArrowsBtn');
+        const buyLifeBtn = document.getElementById('previewBuyLifeBtn');
+        const msgEl = document.getElementById('shopPreviewMessage');
+
+        function renderPreview() {
+          if (!pointsEl || !arrowsEl || !livesEl || !buyArrowsBtn || !buyLifeBtn) return;
+          pointsEl.textContent = `${previewPoints} pts`;
+          arrowsEl.textContent = `${previewArrows}`;
+          livesEl.textContent = `${previewLives}`;
+
+          buyArrowsBtn.disabled = previewPoints < ARROW_PACK_COST;
+          // Lives can be bought whenever lives > 0 and points >= LIFE_COST
+          buyLifeBtn.disabled = previewLives <= 0 || previewPoints < LIFE_COST;
+        }
+
+        function setPreviewMessage(text, tone = 'neutral') {
+          if (!msgEl) return;
+          msgEl.textContent = text;
+          msgEl.className = 'mt-4 rounded-xl border px-4 py-2.5 text-xs font-medium transition ' + (
+            tone === 'success'
+              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+              : tone === 'warn'
+              ? 'border-amber-500/40 bg-amber-500/10 text-amber-300'
+              : 'border-slate-800 bg-slate-950 text-slate-300'
+          );
+        }
+
+        if (earnBtn) {
+          earnBtn.addEventListener('click', () => {
+            previewPoints += DIAMOND_REWARD;
+            renderPreview();
+            setPreviewMessage(`Shot a diamond! Earned +${DIAMOND_REWARD} points (Total: ${previewPoints} pts).`, 'success');
+          });
+        }
+
+        if (buyArrowsBtn) {
+          buyArrowsBtn.addEventListener('click', () => {
+            if (previewPoints < ARROW_PACK_COST) {
+              setPreviewMessage(`Need ${ARROW_PACK_COST} points to buy +${ARROW_PACK_AMOUNT} arrows.`, 'warn');
+              return;
+            }
+            previewPoints -= ARROW_PACK_COST;
+            previewArrows += ARROW_PACK_AMOUNT;
+            renderPreview();
+            setPreviewMessage(`Bought +${ARROW_PACK_AMOUNT} arrows for ${ARROW_PACK_COST} points! Arrows: ${previewArrows}.`, 'success');
+          });
+        }
+
+        if (buyLifeBtn) {
+          buyLifeBtn.addEventListener('click', () => {
+            if (previewLives <= 0) {
+              setPreviewMessage('Cannot buy lives once lives reach 0.', 'warn');
+              return;
+            }
+            if (previewPoints < LIFE_COST) {
+              setPreviewMessage(`Need ${LIFE_COST} points to buy +1 life.`, 'warn');
+              return;
+            }
+            previewPoints -= LIFE_COST;
+            previewLives += 1;
+            renderPreview();
+            setPreviewMessage(`Bought +1 life for ${LIFE_COST} points! Current lives: ${previewLives}.`, 'success');
+          });
+        }
+
+        renderPreview();
+      } catch (err) {
+        console.error('Shop preview error:', err);
+      }
+    })();
+
+    /**
+     * Playable Archer Mini-Simulator
+     * Core rules implemented:
+     * - Archer moves left/right and shoots arrows upward.
+     * - Shooting diamonds increases points (+20).
+     * - Stones fall; if they hit the archer, lives decrease by 1. Dodging keeps archer safe.
+     * - Shop allows buying +5 arrows (30 pts) or +1 life (60 pts) when lives > 0.
+     * - Game continues while lives > 0; when lives === 0, Game Over triggers.
+     */
+    (function initArcherSimulator() {
+      const canvas = document.getElementById('simCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // HUD & UI elements
+      const hudPoints = document.getElementById('hudPoints');
+      const hudArrows = document.getElementById('hudArrows');
+      const hudLives = document.getElementById('hudLives');
+      const hudSpeed = document.getElementById('hudSpeed');
+      const hudSpeedCard = document.getElementById('hudSpeedCard');
+      const hudStatus = document.getElementById('hudStatus');
+      const speedMilestoneBadge = document.getElementById('speedMilestoneBadge');
+      const speedMilestoneText = document.getElementById('speedMilestoneText');
+      const msgBox = document.getElementById('simMessageBox');
+      const overlayEl = document.getElementById('gameOverOverlay');
+      const finalPointsText = document.getElementById('finalPointsText');
+      const restartGameBtn = document.getElementById('restartGameBtn');
+      const simResetBtn = document.getElementById('simResetBtn');
+      const moveLeftBtn = document.getElementById('moveLeftBtn');
+      const moveRightBtn = document.getElementById('moveRightBtn');
+      const shootArrowBtn = document.getElementById('shootArrowBtn');
+      const simBuyArrowsBtn = document.getElementById('simBuyArrowsBtn');
+      const simBuyLifeBtn = document.getElementById('simBuyLifeBtn');
+
+      // Game constants
+      const DIAMOND_POINTS = 20;
+      const ARROW_SHOP_COST = 30;
+      const ARROW_SHOP_GAIN = 5;
+      const LIFE_SHOP_COST = 60;
+      const SPEED_STEP_POINTS = 100;
+      const SPEED_MULTIPLIER_STEP = 0.15; // +0.15x per 100 points (1.00x, 1.15x, 1.30x...)
+      const MAX_SPEED_MULTIPLIER = 2.5;
+
+      // Logical canvas dimensions (updated on resize)
+      let width = 800;
+      let height = 420;
+
+      // Game state
+      let points = 60;
+      let arrows = 12;
+      let lives = 3;
+      let isGameOver = false;
+      let speedTier = 1;
+      let speedMultiplier = 1.0;
+      let milestoneTimeoutId = null;
+
+      /**
+       * Computes speed tier (1 at 0-99 pts, 2 at 100-199 pts, etc.)
+       * and smooth multiplier from current points.
+       */
+      function getSpeedMetrics(currentPoints) {
+        const safePts = Math.max(0, currentPoints);
+        const tier = Math.floor(safePts / SPEED_STEP_POINTS) + 1;
+        const rawMultiplier = 1.0 + (tier - 1) * SPEED_MULTIPLIER_STEP;
+        const multiplier = Math.min(MAX_SPEED_MULTIPLIER, Number(rawMultiplier.toFixed(2)));
+        return { tier, multiplier };
+      }
+
+      /**
+       * Triggers a brief visual badge flash and HUD highlight when crossing
+       * each 100-point threshold into a higher speed tier.
+       */
+      function triggerSpeedMilestoneFlash(newTier, newMultiplier) {
+        if (!speedMilestoneBadge || !speedMilestoneText) return;
+        if (milestoneTimeoutId) {
+          window.clearTimeout(milestoneTimeoutId);
+          milestoneTimeoutId = null;
+        }
+
+        const milestonePts = (newTier - 1) * SPEED_STEP_POINTS;
+        speedMilestoneText.textContent = `${milestonePts} PTS SPEED UP! Tier ${newTier} (${newMultiplier.toFixed(2)}x)`;
+
+        speedMilestoneBadge.classList.remove('opacity-0', '-translate-y-3');
+        speedMilestoneBadge.classList.add('opacity-100', 'translate-y-0');
+
+        if (hudSpeedCard) {
+          hudSpeedCard.classList.remove('border-cyan-500/30');
+          hudSpeedCard.classList.add('border-amber-300', 'ring-2', 'ring-cyan-400/60', 'bg-cyan-950/50');
+        }
+
+        milestoneTimeoutId = window.setTimeout(() => {
+          speedMilestoneBadge.classList.remove('opacity-100', 'translate-y-0');
+          speedMilestoneBadge.classList.add('opacity-0', '-translate-y-3');
+          if (hudSpeedCard) {
+            hudSpeedCard.classList.remove('border-amber-300', 'ring-2', 'ring-cyan-400/60', 'bg-cyan-950/50');
+            hudSpeedCard.classList.add('border-cyan-500/30');
+          }
+        }, 2100);
+      }
+
+      /**
+       * Synchronizes speedTier and speedMultiplier with current points,
+       * flashing a milestone badge whenever the tier increases.
+       */
+      function syncSpeedWithPoints(allowFlash = true) {
+        const prevTier = speedTier;
+        const metrics = getSpeedMetrics(points);
+        speedTier = metrics.tier;
+        speedMultiplier = metrics.multiplier;
+
+        if (allowFlash && speedTier > prevTier) {
+          triggerSpeedMilestoneFlash(speedTier, speedMultiplier);
+          setStatusMessage(
+            `Speed milestone reached! Tier ${speedTier} (${speedMultiplier.toFixed(2)}x speed) — diamonds & stones move faster!`,
+            'shop'
+          );
+        }
+      }
+
+      // Player state
+      const player = {
+        x: 400,
+        y: 370,
+        width: 44,
+        height: 36,
+        speed: 340,
+        invulnTimer: 0,
+      };
+
+      // Input state
+      const keys = {
+        left: false,
+        right: false,
+      };
+      let pointerActive = false;
+      let pointerTargetX = null;
+
+      // Entities
+      let playerArrows = [];
+      let fallingItems = []; // { type: 'diamond' | 'stone', x, y, r, vy, rot, vRot }
+      let particles = [];
+      let spawnTimer = 0;
+      let lastTimestamp = 0;
+      let animFrameId = null;
+
+      function setStatusMessage(text, type = 'info') {
+        if (!msgBox) return;
+        msgBox.textContent = text;
+        msgBox.className = 'mt-3 rounded-2xl border px-4 py-3 text-xs font-medium transition sm:text-sm ' + (
+          type === 'good'
+            ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+            : type === 'bad'
+            ? 'border-rose-500/40 bg-rose-500/10 text-rose-300'
+            : type === 'shop'
+            ? 'border-amber-500/40 bg-amber-500/10 text-amber-300'
+            : 'border-slate-800 bg-slate-900/60 text-slate-300'
+        );
+      }
+
+      function updateHUD() {
+        if (hudPoints) hudPoints.textContent = String(points);
+        if (hudArrows) hudArrows.textContent = String(arrows);
+        if (hudLives) hudLives.textContent = String(lives);
+        if (hudSpeed) hudSpeed.textContent = `Tier ${speedTier} • ${speedMultiplier.toFixed(2)}x`;
+
+        if (hudStatus) {
+          if (isGameOver || lives <= 0) {
+            hudStatus.textContent = 'Game Over';
+            hudStatus.className = 'mt-0.5 text-lg font-extrabold text-rose-400';
+          } else {
+            hudStatus.textContent = 'Playing';
+            hudStatus.className = 'mt-0.5 text-lg font-extrabold text-emerald-400';
+          }
+        }
+
+        if (shootArrowBtn) {
+          shootArrowBtn.disabled = isGameOver || lives <= 0 || arrows <= 0;
+        }
+        if (simBuyArrowsBtn) {
+          simBuyArrowsBtn.disabled = isGameOver || lives <= 0 || points < ARROW_SHOP_COST;
+        }
+        if (simBuyLifeBtn) {
+          simBuyLifeBtn.disabled = isGameOver || lives <= 0 || points < LIFE_SHOP_COST;
+        }
+      }
+
+      function spawnParticles(x, y, color, count = 10) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const speed = 50 + Math.random() * 130;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 0.45 + Math.random() * 0.25,
+            maxLife: 0.7,
+            color,
+            size: 2.5 + Math.random() * 3,
+          });
+        }
+      }
+
+      function shootArrow() {
+        if (isGameOver || lives <= 0) return;
+        if (arrows <= 0) {
+          setStatusMessage('Out of arrows! Use the Shop button (+5 Arrows) to buy more with your points.', 'shop');
+          updateHUD();
+          return;
+        }
+        arrows -= 1;
+        // Projectile velocity scales gently with speedMultiplier so shooting stays crisp at higher tiers
+        const arrowSpeed = -480 * (0.85 + 0.15 * speedMultiplier);
+        playerArrows.push({
+          x: player.x,
+          y: player.y - player.height / 2 - 6,
+          vy: arrowSpeed,
+          length: 22,
+        });
+        updateHUD();
+      }
+
+      function buyArrowsInSim() {
+        if (isGameOver || lives <= 0) return;
+        if (points < ARROW_SHOP_COST) {
+          setStatusMessage(`Need ${ARROW_SHOP_COST} points to buy +${ARROW_SHOP_GAIN} arrows.`, 'shop');
+          return;
+        }
+        points -= ARROW_SHOP_COST;
+        arrows += ARROW_SHOP_GAIN;
+        updateHUD();
+        setStatusMessage(`Shop purchase: +${ARROW_SHOP_GAIN} arrows for ${ARROW_SHOP_COST} points!`, 'shop');
+      }
+
+      function buyLifeInSim() {
+        if (isGameOver || lives <= 0) return;
+        if (points < LIFE_SHOP_COST) {
+          setStatusMessage(`Need ${LIFE_SHOP_COST} points to buy +1 life.`, 'shop');
+          return;
+        }
+        points -= LIFE_SHOP_COST;
+        lives += 1;
+        updateHUD();
+        setStatusMessage(`Shop purchase: +1 life for ${LIFE_SHOP_COST} points! Lives: ${lives}.`, 'shop');
+      }
+
+      function triggerGameOver() {
+        isGameOver = true;
+        lives = 0;
+        updateHUD();
+        if (finalPointsText) finalPointsText.textContent = String(points);
+        if (overlayEl) overlayEl.classList.remove('hidden');
+        setStatusMessage(`Game Over! Lives reached 0 with ${points} points. Click Play Again to restart.`, 'bad');
+      }
+
+      function resetGame() {
+        points = 60;
+        arrows = 12;
+        lives = 3;
+        isGameOver = false;
+        syncSpeedWithPoints(false);
+        player.x = width / 2;
+        player.y = height - 48;
+        player.invulnTimer = 0;
+        playerArrows = [];
+        fallingItems = [];
+        particles = [];
+        spawnTimer = 0.25;
+        if (overlayEl) overlayEl.classList.add('hidden');
+        updateHUD();
+        setStatusMessage('New run started! Speed increases every 100 points. Shoot diamonds, dodge stones, and use the shop!', 'info');
+      }
+
+      function resizeCanvas() {
+        try {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = Math.max(280, Math.floor(rect.width));
+          height = Math.max(260, Math.floor(rect.height));
+
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          // Keep archer safely inside bounds after resize
+          player.y = height - 48;
+          player.x = Math.max(player.width / 2 + 12, Math.min(width - player.width / 2 - 12, player.x));
+        } catch (err) {
+          console.error('Canvas resize error:', err);
+        }
+      }
+
+      function spawnFallingEntity() {
+        const margin = 32;
+        const x = margin + Math.random() * Math.max(40, width - margin * 2);
+        // Roughly 58% diamonds, 42% stones for lively gameplay
+        const isDiamond = Math.random() < 0.58;
+        // Scale fall speed smoothly by speedMultiplier while keeping a small variance
+        const fallScale = Math.pow(speedMultiplier, 0.9);
+
+        if (isDiamond) {
+          fallingItems.push({
+            type: 'diamond',
+            x,
+            y: -24,
+            r: 15,
+            vy: (95 + Math.random() * 65) * fallScale,
+            rot: 0,
+            vRot: (Math.random() - 0.5) * 2 * speedMultiplier,
+          });
+        } else {
+          fallingItems.push({
+            type: 'stone',
+            x,
+            y: -24,
+            r: 17,
+            vy: (125 + Math.random() * 85) * fallScale,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 4.5 * speedMultiplier,
+          });
+        }
+      }
+
+      function update(dt) {
+        if (isGameOver) {
+          // Still update celebration/impact particles
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.life -= dt;
+            if (p.life <= 0) particles.splice(i, 1);
+          }
+          return;
+        }
+
+        if (player.invulnTimer > 0) {
+          player.invulnTimer = Math.max(0, player.invulnTimer - dt);
+        }
+
+        // Archer horizontal movement scales smoothly with speedMultiplier
+        const activeMoveSpeed = player.speed * Math.min(1.65, 0.9 + 0.1 * speedMultiplier);
+        let moveDir = 0;
+        if (keys.left) moveDir -= 1;
+        if (keys.right) moveDir += 1;
+
+        if (moveDir !== 0) {
+          player.x += moveDir * activeMoveSpeed * dt;
+        } else if (pointerActive && pointerTargetX !== null) {
+          const diff = pointerTargetX - player.x;
+          const step = Math.sign(diff) * Math.min(Math.abs(diff), activeMoveSpeed * 1.35 * dt);
+          player.x += step;
+        }
+
+        const minX = player.width / 2 + 12;
+        const maxX = width - player.width / 2 - 12;
+        player.x = Math.max(minX, Math.min(maxX, player.x));
+
+        // Spawn diamonds & stones faster as speedMultiplier increases
+        spawnTimer -= dt * Math.pow(speedMultiplier, 0.75);
+        if (spawnTimer <= 0) {
+          spawnFallingEntity();
+          spawnTimer = 0.62 + Math.random() * 0.45;
+        }
+
+        // Update player arrows
+        for (let i = playerArrows.length - 1; i >= 0; i--) {
+          const a = playerArrows[i];
+          a.y += a.vy * dt;
+          if (a.y + a.length < 0) {
+            playerArrows.splice(i, 1);
+          }
+        }
+
+        // Update falling diamonds & stones
+        for (let i = fallingItems.length - 1; i >= 0; i--) {
+          const item = fallingItems[i];
+          item.y += item.vy * dt;
+          item.rot += item.vRot * dt;
+
+          let removed = false;
+
+          // Check arrow vs diamond collision
+          if (item.type === 'diamond') {
+            for (let j = playerArrows.length - 1; j >= 0; j--) {
+              const a = playerArrows[j];
+              const dx = a.x - item.x;
+              const dy = a.y - item.y;
+              if (Math.hypot(dx, dy) <= item.r + 10) {
+                const prevTierBeforeHit = speedTier;
+                playerArrows.splice(j, 1);
+                fallingItems.splice(i, 1);
+                removed = true;
+                points += DIAMOND_POINTS;
+                syncSpeedWithPoints(true);
+                spawnParticles(item.x, item.y, '#38bdf8', 12);
+                updateHUD();
+                if (speedTier === prevTierBeforeHit) {
+                  setStatusMessage(`Diamond shot down! +${DIAMOND_POINTS} points (Total: ${points} pts).`, 'good');
+                }
+                break;
+              }
+            }
+          }
+
+          if (removed) continue;
+
+          // Check stone vs archer collision
+          if (item.type === 'stone' && player.invulnTimer <= 0) {
+            const dx = item.x - player.x;
+            const dy = item.y - player.y;
+            const hitDist = item.r + Math.min(player.width, player.height) * 0.46;
+            if (Math.hypot(dx, dy) <= hitDist) {
+              fallingItems.splice(i, 1);
+              removed = true;
+              lives -= 1;
+              player.invulnTimer = 1.1;
+              spawnParticles(player.x, player.y, '#f43f5e', 14);
+
+              if (lives <= 0) {
+                triggerGameOver();
+                return;
+              } else {
+                updateHUD();
+                setStatusMessage(`Hit by a stone! Lives decreased to ${lives}. Buy +1 life in the shop or dodge carefully!`, 'bad');
+              }
+            }
+          }
+
+          if (removed) continue;
+
+          // Remove items that pass bottom of arena
+          if (item.y - item.r > height + 20) {
+            fallingItems.splice(i, 1);
+          }
+        }
+
+        // Update particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+      }
+
+      function drawBackground() {
+        const grad = ctx.createLinearGradient(0, 0, 0, height);
+        grad.addColorStop(0, '#090d16');
+        grad.addColorStop(0.75, '#0f172a');
+        grad.addColorStop(1, '#1e293b');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Subtle grid dots (drift subtly with speed tier)
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.10)';
+        const spacing = 36;
+        const yOffset = ((performance.now() * 0.015 * speedMultiplier) % spacing);
+        for (let gx = spacing; gx < width; gx += spacing) {
+          for (let gy = spacing; gy < height - 24; gy += spacing) {
+            const drawY = ((gy + yOffset - spacing) % Math.max(spacing, height - 24 - spacing)) + spacing;
+            ctx.beginPath();
+            ctx.arc(gx, drawY, 1.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Ground strip
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(0, height - 22, width, 22);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, height - 22);
+        ctx.lineTo(width, height - 22);
+        ctx.stroke();
+
+        // Compact corner speed indicator inside canvas
+        ctx.save();
+        ctx.font = '700 11px Inter, system-ui, sans-serif';
+        ctx.fillStyle = 'rgba(125, 211, 252, 0.75)';
+        ctx.textAlign = 'left';
+        ctx.fillText(`SPEED TIER ${speedTier} (${speedMultiplier.toFixed(2)}x)`, 14, 22);
+        ctx.restore();
+      }
+
+      function drawDiamond(item) {
+        ctx.save();
+        ctx.translate(item.x, item.y);
+        ctx.rotate(item.rot * 0.25);
+
+        const r = item.r;
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 1.15);
+        ctx.lineTo(r * 0.95, -r * 0.2);
+        ctx.lineTo(0, r * 1.2);
+        ctx.lineTo(-r * 0.95, -r * 0.2);
+        ctx.closePath();
+
+        const gemGrad = ctx.createLinearGradient(0, -r * 1.15, 0, r * 1.2);
+        gemGrad.addColorStop(0, '#7dd3fc');
+        gemGrad.addColorStop(0.5, '#00aeef');
+        gemGrad.addColorStop(1, '#0284c7');
+
+        ctx.fillStyle = gemGrad;
+        ctx.fill();
+        ctx.strokeStyle = '#e0f2fe';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Inner facet highlight for crisp arcade look
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.55, -r * 0.2);
+        ctx.lineTo(r * 0.55, -r * 0.2);
+        ctx.strokeStyle = 'rgba(224, 242, 254, 0.65)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawStone(item) {
+        ctx.save();
+        ctx.translate(item.x, item.y);
+        ctx.rotate(item.rot);
+
+        const r = item.r;
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.85, -r * 0.55);
+        ctx.lineTo(0, -r * 1.05);
+        ctx.lineTo(r * 0.9, -r * 0.45);
+        ctx.lineTo(r * 1.0, r * 0.55);
+        ctx.lineTo(r * 0.15, r * 1.0);
+        ctx.lineTo(-r * 0.85, r * 0.7);
+        ctx.closePath();
+
+        const stoneGrad = ctx.createLinearGradient(-r, -r, r, r);
+        stoneGrad.addColorStop(0, '#94a3b8');
+        stoneGrad.addColorStop(0.55, '#64748b');
+        stoneGrad.addColorStop(1, '#334155');
+
+        ctx.fillStyle = stoneGrad;
+        ctx.fill();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawPlayerArrows() {
+        for (const a of playerArrows) {
+          ctx.save();
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(a.x, a.y + a.length);
+          ctx.stroke();
+
+          // Arrowhead
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y - 5);
+          ctx.lineTo(a.x - 4.5, a.y + 3);
+          ctx.lineTo(a.x + 4.5, a.y + 3);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function drawArcher() {
+        ctx.save();
+        ctx.translate(player.x, player.y);
+
+        // Blink during brief invulnerability after stone hit
+        if (player.invulnTimer > 0 && Math.floor(player.invulnTimer * 16) % 2 === 0) {
+          ctx.globalAlpha = 0.45;
+        }
+
+        // Archer tunic / body
+        ctx.fillStyle = '#0ea5e9';
+        ctx.beginPath();
+        ctx.roundRect(-13, -6, 26, 20, 7);
+        ctx.fill();
+        ctx.strokeStyle = '#bae6fd';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Archer head
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath();
+        ctx.arc(0, -14, 8.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hood / cap
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath();
+        ctx.arc(0, -16, 9, Math.PI, Math.PI * 2);
+        ctx.closePath();
+        ctx.fill();
+
+        // Bow aiming upward
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(0, -8, 17, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawParticles() {
+        for (const p of particles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function render() {
+        drawBackground();
+
+        for (const item of fallingItems) {
+          if (item.type === 'diamond') {
+            drawDiamond(item);
+          } else {
+            drawStone(item);
+          }
+        }
+
+        drawPlayerArrows();
+        drawArcher();
+        drawParticles();
+      }
+
+      function gameLoop(timestamp) {
+        try {
+          if (!lastTimestamp) lastTimestamp = timestamp;
+          const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+          lastTimestamp = timestamp;
+
+          update(dt);
+          render();
+        } catch (err) {
+          console.error('Simulator loop error:', err);
+        }
+
+        animFrameId = window.requestAnimationFrame(gameLoop);
+      }
+
+      // Keyboard controls
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+          keys.left = true;
+        } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+          keys.right = true;
+        } else if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+          if (document.activeElement && ['BUTTON', 'A', 'INPUT'].includes(document.activeElement.tagName)) {
+            return;
+          }
+          e.preventDefault();
+          shootArrow();
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+          keys.left = false;
+        } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+          keys.right = false;
+        }
+      });
+
+      // Pointer / Touch drag on canvas
+      function updatePointerX(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        pointerTargetX = clientX - rect.left;
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        pointerActive = true;
+        updatePointerX(e.clientX);
+        if (!isGameOver) {
+          shootArrow();
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!pointerActive) return;
+        updatePointerX(e.clientX);
+      });
+
+      window.addEventListener('pointerup', () => {
+        pointerActive = false;
+      });
+
+      window.addEventListener('pointercancel', () => {
+        pointerActive = false;
+      });
+
+      // Hold-to-move touch/mouse helpers for on-screen buttons
+      function bindHoldButton(btn, keyName) {
+        if (!btn) return;
+        const press = (e) => {
+          e.preventDefault();
+          keys[keyName] = true;
+        };
+        const release = () => {
+          keys[keyName] = false;
+        };
+        btn.addEventListener('pointerdown', press);
+        btn.addEventListener('pointerup', release);
+        btn.addEventListener('pointerleave', release);
+        btn.addEventListener('pointercancel', release);
+      }
+
+      bindHoldButton(moveLeftBtn, 'left');
+      bindHoldButton(moveRightBtn, 'right');
+
+      if (shootArrowBtn) {
+        shootArrowBtn.addEventListener('click', shootArrow);
+      }
+      if (simBuyArrowsBtn) {
+        simBuyArrowsBtn.addEventListener('click', buyArrowsInSim);
+      }
+      if (simBuyLifeBtn) {
+        simBuyLifeBtn.addEventListener('click', buyLifeInSim);
+      }
+      if (simResetBtn) {
+        simResetBtn.addEventListener('click', resetGame);
+      }
+      if (restartGameBtn) {
+        restartGameBtn.addEventListener('click', resetGame);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      // Initialize simulator and start animation loop
+      resizeCanvas();
+      syncSpeedWithPoints(false);
+      player.x = width / 2;
+      player.y = height - 48;
+      updateHUD();
+
+      if (animFrameId) {
+        window.cancelAnimationFrame(animFrameId);
+      }
+      animFrameId = window.requestAnimationFrame(gameLoop);
+    })();
+  </script>
+</body>
+</html>
